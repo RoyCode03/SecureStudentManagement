@@ -1,0 +1,143 @@
+﻿@model SecureStudentManagement.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Students</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Student Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body text-center py-5">
+                    @if (!string.IsNullOrEmpty(Model.ProfileImageUrl))
+                    {
+                        <img src="@Model.ProfileImageUrl" alt="@Model.FirstName's profile" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <div class="mx-auto bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
+                            <span class="display-4">@Model.FirstName.Substring(0, 1)@Model.LastName.Substring(0, 1)</span>
+                        </div>
+                    }
+
+                    <h3 class="card-title mb-1">@Model.FirstName @Model.LastName</h3>
+                    <p class="text-muted mb-3">Student ID: @Model.Id.Substring(0, 8)</p>
+
+                    <div class="d-grid gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                            <i class="fas fa-edit me-2"></i>Edit Student
+                        </a>
+                    </div>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="fas fa-envelope text-muted me-3"></i>
+                        @Model.Email
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="fas fa-phone text-muted me-3"></i>
+                        @(string.IsNullOrEmpty(Model.MobileNumber) ? "Not provided" : Model.MobileNumber)
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="fas fa-user-check text-muted me-3"></i>
+                        <div>
+                            Status:
+                            @if (Model.EnrolmentStatus == "Active")
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </div>
+                    </li>
+                </ul>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between text-muted small">
+                        <span>Created: @Model.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        <span>Updated: @Model.UpdatedAt.ToString("MMM dd, yyyy")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Course Enrollment</h5>
+                </div>
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-book-open fa-3x text-muted mb-3"></i>
+                    <h5>No Courses Found</h5>
+                    <p class="text-muted">This student is not currently enrolled in any courses.</p>
+                    <a href="#" class="btn btn-outline-primary mt-2">
+                        <i class="fas fa-plus me-2"></i>Enroll in Courses
+                    </a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Activity Log</h5>
+                    <span class="badge bg-secondary">Coming Soon</span>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-2 me-3">
+                                    <i class="fas fa-user-plus text-success"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Student Created</h6>
+                                    <p class="text-muted small mb-0">Student record was created in the system.</p>
+                                </div>
+                                <div class="ms-auto text-muted small">
+                                    @Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")
+                                </div>
+                            </div>
+                        </li>
+                        @if (Model.UpdatedAt > Model.CreatedAt)
+                        {
+                            <li class="list-group-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-info bg-opacity-10 rounded-circle p-2 me-3">
+                                        <i class="fas fa-edit text-info"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-1">Profile Updated</h6>
+                                        <p class="text-muted small mb-0">Student information was updated.</p>
+                                    </div>
+                                    <div class="ms-auto text-muted small">
+                                        @Model.UpdatedAt.ToString("MMM dd, yyyy HH:mm")
+                                    </div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to List
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+            <i class="fas fa-trash me-2"></i>Delete Student
+        </a>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <h1 class="display-4 fw-bold mb-3">FutureTech Student Management System</h1>
+            <p class="lead mb-4">
+                A comprehensive solution for educational institutions to manage students,
+                faculty, courses, and administrative tasks securely and efficiently.
+            </p>
+            <div class="d-grid gap-2 d-md-flex">
+                @if (!User.Identity.IsAuthenticated)
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </a>
+                }
+                else if (User.HasClaim("role", "admin"))
+                {
+                    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                }
+                <a href="#features" class="btn btn-outline-secondary btn-lg px-4">Learn More</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="/images/education-illustration.svg" alt="Education Management" class="img-fluid rounded shadow-lg" />
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-5" id="features">
+        <div class="col-12 text-center mb-4">
+            <h2 class="display-6 fw-bold">Features & Benefits</h2>
+            <p class="lead">Everything you need to manage your educational institution</p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-user-graduate text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title">Student Management</h5>
+                    <p class="card-text">Efficiently manage student records, enrollments, attendance, and academic performance.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-chalkboard-teacher text-success" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title">Faculty Management</h5>
+                    <p class="card-text">Organize faculty profiles, assignments, schedules, and performance evaluations.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-shield-alt text-danger" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title">Secure Authentication</h5>
+                    <p class="card-text">Google-based authentication system with role-based access control for maximum security.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
